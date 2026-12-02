@@ -261,6 +261,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .policy div { display: flex; gap: 10px; }
 .policy svg { color: var(--green); flex: none; margin-top: 2px; }
 .policy b { color: var(--ink); font-weight: 500; }
+.policy .policy-demo { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+.policy .policy-demo svg { color: var(--gold); }
 
 /* Summary */
 .summary { position: sticky; top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
@@ -311,7 +313,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   padding: 12px 18px; font: 600 15.5px/1 Outfit, sans-serif;
 }
 .ghost:hover { background: var(--green-soft); }
-.demo-note { margin: 22px 0 0; font-size: 13.5px; color: var(--faint); }
+.demo-note { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: #6f561d; font-size: 14px; }
 
 /* Footer */
 .foot { border-top: 1px solid var(--line); padding: 22px 0 34px; font-size: 13.5px; color: var(--muted); }
@@ -514,6 +516,10 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
             <div>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
               <span><b>Plans change?</b> Rearrange or cancel free with 24 hours' notice.</span>
+            </div>
+            <div class="policy-demo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span><b>This is a demo page.</b> Confirming won't make a real booking. To book, call <a href="tel:+442037288877">020 3728 8877</a>.</span>
             </div>
           </div>
         </form>
@@ -870,6 +876,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
       '<div class="done-tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
       '<h2 id="h-4" tabindex="-1">You’re booked in, ' + first + '</h2>' +
       '<p class="hint">Booking reference <span class="ref">' + ref + '</span></p>' +
+      '<p class="demo-note">This is a demo: no booking was made and no email or text was sent. To book for real, call 020 3728 8877.</p>' +
       '<div class="receipt">' +
         '<div class="line"><span>Treatment</span><span>' + t.name + ', ' + state.dur + ' min</span></div>' +
         '<div class="line"><span>' + (t.pair ? 'Therapists' : 'Therapist') + '</span><span>' + who + (matched ? ' (matched for you)' : '') + '</span></div>' +
@@ -891,8 +898,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
       '<div class="done-actions">' +
         '<a class="ghost" href="' + maps + '" target="_blank" rel="noopener">Get directions</a>' +
         '<button type="button" class="ghost" id="again">Book another treatment</button>' +
-      '</div>' +
-      '<p class="demo-note">This is a demo. No booking was made and no email or text was sent.</p>';
+      '</div>';
     goTo(4);
   }
   function reset() {
